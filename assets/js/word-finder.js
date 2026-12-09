@@ -38,6 +38,22 @@ var WF_DATA={"tiers":{"easy":["ab","ac","al","an","ar","as","at","ate","ati","bl
 
   function clean(s) { return String(s || "").toLowerCase().replace(/[^a-z]/g, "").slice(0, 12); }
 
+  /* Any order: w holds every letter of q, as many times as q has it. */
+  function hasAll(w, need) {
+    var have = {};
+    for (var i = 0; i < w.length; i++) have[w[i]] = (have[w[i]] || 0) + 1;
+    for (var c in need) if ((have[c] || 0) < need[c]) return false;
+    return true;
+  }
+  function marked(w, need) {
+    var left = {}, out = "";
+    for (var c in need) left[c] = need[c];
+    for (var i = 0; i < w.length; i++) {
+      if (left[w[i]]) { left[w[i]]--; out += "<b>" + w[i] + "</b>"; } else out += w[i];
+    }
+    return out;
+  }
+
   function search(showAll) {
     var q = clean(input.value);
     if (!q) {
@@ -45,12 +61,14 @@ var WF_DATA={"tiers":{"easy":["ab","ac","al","an","ar","as","at","ate","ati","bl
       return;
     }
     load().then(function (list) {
-      var how = mode.value;
+      var how = mode.value, need = {};
+      if (how === "any") for (var k = 0; k < q.length; k++) need[q[k]] = (need[q[k]] || 0) + 1;
       var hits = list.filter(function (w) {
+        if (how === "any") return hasAll(w, need);
         return how === "starts" ? w.indexOf(q) === 0 : how === "ends" ? w.slice(-q.length) === q : w.indexOf(q) >= 0;
       });
       hits.sort(function (a, b) { return a.length - b.length || (a < b ? -1 : 1); });
-      var label = { contains: "containing", starts: "starting with", ends: "ending with" }[how];
+      var label = { contains: "containing", starts: "starting with", ends: "ending with", any: "with all of" }[how];
       var html = "<p><strong>" + hits.length.toLocaleString("en") + "</strong> words " + label + " " + q.toUpperCase() +
         (hits.length > SHOW && !showAll ? ". Here are the " + SHOW + " shortest." : ".") + "</p>";
       if (!hits.length) html += "<p>No words in the list. Try fewer letters, or check the spelling.</p>";
@@ -59,6 +77,7 @@ var WF_DATA={"tiers":{"easy":["ab","ac","al","an","ar","as","at","ate","ati","bl
       shown.forEach(function (w) { (byLen[w.length] = byLen[w.length] || []).push(w); });
       Object.keys(byLen).forEach(function (len) {
         html += '<h3 class="wf-len">' + len + " letters</h3><p class=\"wf-words\">" + byLen[len].map(function (w) {
+          if (how === "any") return "<span>" + marked(w, need) + "</span>";
           var i = how === "ends" ? w.length - q.length : w.indexOf(q);
           return "<span>" + w.slice(0, i) + "<b>" + w.slice(i, i + q.length) + "</b>" + w.slice(i + q.length) + "</span>";
         }).join(" ") + "</p>";
