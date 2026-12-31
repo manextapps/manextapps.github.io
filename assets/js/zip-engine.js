@@ -1,4 +1,4 @@
-/* Zip number path engine, ported from the Zip Puzzle Android app (engine/Grid, HamiltonianPath, Solver, PuzzleGenerator).
+/* Zip number path engine, ported from the Linetrail Android app (engine/Grid, HamiltonianPath, Solver, PuzzleGenerator).
    A board is a path through every cell; numbers are added until exactly one path fits. Works in browsers and in node. */
 (function (root) {
   "use strict";

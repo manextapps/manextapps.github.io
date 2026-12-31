@@ -64,12 +64,12 @@
     }
     if (d) {
       var s = SIZES[d.getUTCDay()], label = DAYS[d.getUTCDay()] + ", " + MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
-      textEl.textContent = "Your friend " + (t ? "solved" : "sent you") + " the Zip Puzzle daily for " + label + ", " + (s[0] === 8 ? "an " : "a ") + s[0] + "x" + s[0] + " " + s[1] + " board" +
+      textEl.textContent = "Your friend " + (t ? "solved" : "sent you") + " the Linetrail daily for " + label + ", " + (s[0] === 8 ? "an " : "a ") + s[0] + "x" + s[0] + " " + s[1] + " board" +
         (t ? ", in " + clock(t) : "") + ". That board lives in the Android app, and it's the same for everyone on that date. " +
         "Install the app and it opens that board right away" + (t ? ", with your friend's time to beat." : ".");
       setButtons(pkg, "utm_source=zip_share&utm_medium=web&utm_campaign=challenge&zd=" + q.get("d") + (t ? "&zt=" + t : "") + g);
     } else if (l) {
-      textEl.textContent = "Your friend " + (t ? "solved level " + l + " of Zip Puzzle in " + clock(t) : "sent you level " + l + " of Zip Puzzle") +
+      textEl.textContent = "Your friend " + (t ? "solved level " + l + " of Linetrail in " + clock(t) : "sent you level " + l + " of Linetrail") +
         ". Every player gets the same board for that level. Install the app and it opens that board right away" + (t ? ", with your friend's time to beat." : ".");
       setButtons(pkg, "utm_source=zip_share&utm_medium=web&utm_campaign=challenge&zl=" + l + (t ? "&zt=" + t : "") + g);
     } else {
